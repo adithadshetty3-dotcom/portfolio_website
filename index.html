@@ -475,8 +475,8 @@ addEventListener('scroll',spy,{passive:true});spy();
 
 const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
 const TO='adithadshetty3@gmail.com';
-// Paste a free Web3Forms access key here to have messages delivered straight to the inbox.
-const FORM_KEY='';
+// Web3Forms access key: delivers form messages to the inbox it was created with.
+const FORM_KEY='1ee10feb-88fe-4219-8dc6-c1f4d3644836';
 const phone=matchMedia('(pointer: coarse)').matches;
 // phones open the mail app (usually Gmail); computers open Gmail in the browser
 if(phone)$$('[data-mail]').forEach(a=>{a.href='mailto:'+TO;a.removeAttribute('target')});
