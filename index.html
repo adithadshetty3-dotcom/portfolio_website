@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditha D Shetty — Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a computer science student who builds EdTech and sustainability products. Dark royal violet design with a circular portrait, projects, achievements, resume download and a contact form.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060D;--surface:linear-gradient(160deg,rgba(38,29,66,.62),rgba(15,13,27,.72));--border:rgba(216,200,255,.14);--border-hover:rgba(216,200,255,.46);--accent:#A855F7;--accent2:#CBA6FF;--glow1:#6D28D9;--glow2:#A5E9F5;--text:#F8F6FF;--muted:#ABA6BF;--serif:'Cormorant Garamond',Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}a:hover{color:var(--text)}
+::selection{background:rgba(168,85,247,.4);color:#fff}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);margin:0;letter-spacing:0}
+h2{font-weight:600!important;line-height:1.12}
+#about h2,#skills h2,#experience h2,#projects h2,#achievements h2{font-size:clamp(34px,4.6vw,52px)!important}
+h3{font-weight:700;font-size:23px!important}
+.project-card h3{font-size:34px!important}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+main section>.reveal>.mono:first-child,#contact>div>.mono:first-child{letter-spacing:.2em;text-transform:uppercase}
+main section>.reveal>h2::after{content:"";display:block;width:72px;height:1px;margin-top:16px;background:linear-gradient(90deg,var(--accent2),transparent)}
+.reveal{transition:opacity .8s ease,transform .8s ease,border-color .3s,box-shadow .3s}
+.js .reveal{opacity:0;transform:translateY(28px)}
+.js .reveal.revealed{opacity:1;transform:none}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(168,85,247,.09);border:1px solid rgba(203,166,255,.24);color:#D9C2FF;font-size:12px}
+.skill-card,.project-card,.achv-card{background:var(--surface)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px rgba(0,0,0,.28)}
+.js .skill-card.revealed:hover,.js .project-card.revealed:hover,.js .achv-card.revealed:hover{border-color:var(--border-hover)!important;transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 54px rgba(109,40,217,.3)}
+
+nav.top{z-index:20!important}
+nav.top a.on{color:var(--text)!important;text-shadow:0 0 14px var(--accent)}
+.resume-pill{padding:8px 16px;border-radius:999px;font-size:13px;color:#170A30;background:linear-gradient(120deg,#F1E9FF,#C4A0FF)}
+.resume-pill:hover{color:#170A30;box-shadow:0 0 20px rgba(196,160,255,.5)}
+
+header.hero{flex-direction:row!important;align-items:center;justify-content:space-between!important;gap:56px;margin:0 auto}
+.hero-copy{min-width:0;flex:1}
+header.hero h1{font-size:clamp(46px,5.6vw,82px)!important;line-height:1.02!important;padding-bottom:6px;background:linear-gradient(110deg,#FFFFFF 20%,#D9C2FF 55%,#A855F7 95%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.ghost,.solid{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:600;font-size:14px;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;font-family:Manrope,system-ui,sans-serif}
+.ghost{border:1px solid var(--border-hover);background:transparent;color:var(--text)}
+.solid{border:0;background:linear-gradient(135deg,var(--accent),var(--glow1));color:#fff;box-shadow:0 0 28px rgba(168,85,247,.35)}
+.solid:hover{color:#fff}
+.ghost.mono,.solid.mono{font-family:'JetBrains Mono',monospace}
+.ghost:hover,.solid:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(109,40,217,.4)}
+
+.portrait{position:relative;flex:none;width:clamp(260px,30vw,380px);aspect-ratio:1;margin-bottom:28px}
+.halo{position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(139,62,240,.42),transparent 66%)}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.r1{inset:-9px;background:conic-gradient(from 0deg,#F3ECFF,#A855F7,#3B1578 40%,#C4A0FF 62%,#4C1D95 80%,#F3ECFF);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin 14s linear infinite}
+.r2{inset:-28px;border:1px solid rgba(216,200,255,.22);animation:spin 40s linear infinite}
+.r2::before,.r2::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#EADDFF;box-shadow:0 0 14px 3px var(--accent)}
+.r2::before{left:calc(50% - 4px);top:-5px}.r2::after{left:calc(14.6% - 4px);top:calc(85.4% - 4px);width:6px;height:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#cfcbc6;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.disc img{width:100%;height:100%;object-fit:cover;display:block}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 7px rgba(7,6,13,.85),inset 0 -30px 60px rgba(40,10,80,.28)}
+.plate{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;text-align:center;padding:9px 24px 11px;border-radius:999px;background:rgba(18,13,32,.94);border:1px solid var(--border-hover);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.plate b{display:block;font:700 20px/1.2 var(--serif)}.plate span{font:400 11px 'JetBrains Mono',monospace;color:var(--accent2)}
+
+.band{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--border);text-align:center}
+.band div{padding:26px 10px}.band div+div{border-left:1px solid var(--border)}
+.band b{display:block;font:600 clamp(40px,5vw,58px)/1 var(--serif);background:linear-gradient(180deg,#fff,#B98CFF);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:lining-nums}
+.band span{font:400 11.5px 'JetBrains Mono',monospace;color:var(--muted)}
+
+.or{display:flex;align-items:center;gap:16px;max-width:620px;margin:36px auto 22px;color:var(--muted);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--border)}
+#form{max-width:620px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+#form .wide{grid-column:1/-1}
+#form label{display:block;font:500 12px 'JetBrains Mono',monospace;color:var(--accent2);min-width:0}
+#form input,#form select,#form textarea{display:block;width:100%;margin-top:6px;padding:11px 2px;background:transparent;border:0;border-bottom:1px solid var(--border-hover);border-radius:0;color:var(--text);font:400 15px Manrope,system-ui,sans-serif;transition:border-color .3s,box-shadow .3s}
+#form option{background:#15102A}
+#form textarea{resize:vertical}
+#form input:focus,#form select:focus,#form textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+#status{margin:0;min-height:1.4em;text-align:center;font-size:13px;color:var(--accent2)}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px;font-size:12px}.foot-links a{color:var(--muted)}
+
+@media (max-width:900px){
+  header.hero{flex-direction:column-reverse!important;justify-content:center!important;gap:64px;padding-top:64px!important}
+  .hero-copy{flex:none;width:100%}
+  .portrait{width:min(270px,70vw)}
+}
+@media (max-width:760px){
+  main section,main section>div,#about .reveal>div{grid-template-columns:minmax(0,1fr)!important}
+  main section [style*="grid-column"]{grid-column:1/-1!important;min-width:0!important}
+  .band{grid-template-columns:1fr 1fr!important}.band div:nth-child(3){border-left:0}.band div:nth-child(n+3){border-top:1px solid var(--border)}
+  #form{grid-template-columns:1fr}#form label{grid-column:1/-1}
+  nav.top{position:sticky}nav.top>div{gap:12px!important}
+  #addr{overflow-wrap:anywhere}
+}
+@media (pointer:coarse){#cursor-glow{display:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.project-card>div:first-child{flex-wrap:nowrap!important}
+@media (max-width:760px){
+  nav.top{flex-wrap:nowrap!important;flex-direction:column;align-items:flex-start!important;padding-block:12px!important;gap:8px!important}
+  nav.top>div{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  nav.top>div a{white-space:nowrap}
+  .resume-pill{order:-1}
+}
+
+.mailline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+#addr{font-size:clamp(14px,2.4vw,20px);color:var(--text);overflow-wrap:anywhere;min-width:0}
+#addr:hover{color:var(--accent2)}
+#copy{background:none;border:0;padding:6px;cursor:pointer;color:var(--accent2);display:inline-flex}
+#copy:hover{color:#fff}
+#copied{font-size:12px;color:var(--accent2)}
+</style>
+</head>
+<body>
+<div style="position: relative; width: 100%; min-height: 100vh; background: var(--bg); overflow: clip; font-size: 16px;" class="page">
+
+  <!-- particle constellation background -->
+  <canvas id="particle-canvas" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.55;"></canvas>
+
+  <!-- ambient gradient glows -->
+  <div style="position: fixed; top: -200px; left: -150px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(124,58,237,0.25), transparent 70%); filter: blur(40px); z-index: 0; pointer-events: none;"></div>
+  <div style="position: fixed; bottom: -250px; right: -150px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(0,240,255,0.08), transparent 70%); filter: blur(50px); z-index: 0; pointer-events: none;"></div>
+
+  <!-- custom cursor glow -->
+  <div id="cursor-glow" style="position: fixed; top: 0; left: 0; width: 420px; height: 420px; margin-left: -210px; margin-top: -210px; border-radius: 50%; background: radial-gradient(circle, rgba(168,85,247,0.16), transparent 65%); pointer-events: none; z-index: 1; will-change: transform; opacity: 0;"></div>
+
+  <!-- nav -->
+  <nav class="top" style="position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(20px, 5vw, 64px); background: rgba(8,10,16,0.65); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); flex-wrap: wrap;">
+    <a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: var(--text);">Aditha<span style="color: var(--accent);">.</span></a>
+    <div style="display: flex; gap: clamp(14px, 3vw, 32px); align-items: center; flex-wrap: wrap;" class="mono">
+      <a href="#about" style="font-size: 13px; color: var(--muted);">about</a>
+      <a href="#skills" style="font-size: 13px; color: var(--muted);">skills</a>
+      <a href="#experience" style="font-size: 13px; color: var(--muted);">experience</a>
+      <a href="#projects" style="font-size: 13px; color: var(--muted);">projects</a>
+      <a href="#achievements" style="font-size: 13px; color: var(--muted);">achievements</a>
+      <a data-resume href="Aditha_D_Shetty_Resume.pdf" target="_blank" rel="noopener" class="resume-pill">resume ↓</a>
+      <a href="#contact" style="padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-hover); color: var(--accent2); font-size: 13px;">contact</a>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <header id="top" class="hero" style="position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 68px); padding: 48px clamp(20px, 6vw, 64px); max-width: 1180px;">
+    <div class="hero-copy">
+    <div class="mono" style="color: var(--accent2); font-size: 14px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 12px var(--accent2); display: inline-block;"></span>
+      open to internships &amp; collaborations · bengaluru, india
+    </div>
+    <h1 style="font-size: clamp(40px, 7vw, 84px); font-weight: 700; line-height: 1.04; background: linear-gradient(135deg, var(--text) 30%, var(--accent2) 85%); -webkit-background-clip: text; background-clip: text; color: transparent;">
+      Aditha D Shetty
+    </h1>
+    <p style="font-size: clamp(18px, 2.4vw, 26px); color: var(--muted); margin-top: 20px; max-width: 680px; line-height: 1.5;">
+      EdTech &amp; sustainability builder crafting full-stack products with
+      <span style="color: var(--accent2);">React</span> and <span style="color: var(--accent2);">Supabase</span> — third-year CSE student at KSSEM, Bengaluru.
+    </p>
+    <div style="display: flex; gap: 16px; margin-top: 36px; flex-wrap: wrap;">
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=adithadshetty3@gmail.com" target="_blank" rel="noopener" data-mail style="padding: 14px 28px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--glow1)); color: #fff; font-weight: 600; font-size: 15px; box-shadow: 0 0 28px rgba(168,85,247,0.35);">Get in touch</a>
+      <a href="#projects" style="padding: 14px 28px; border-radius: 12px; border: 1px solid var(--border-hover); color: var(--text); font-weight: 600; font-size: 15px;">View projects</a>
+      <a data-resume href="Aditha_D_Shetty_Resume.pdf" download class="ghost">Download resume</a>
+    </div>
+    <div style="display: flex; gap: 20px; margin-top: 44px;">
+      <a href="https://github.com/adithadshetty3-dotcom" aria-label="GitHub" style="color: var(--muted); display: inline-flex;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.46-1.19-1.11-1.51-1.11-1.51-.9-.63.07-.62.07-.62 1.01.07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92 0 1.39-.01 2.51-.01 2.85 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path></svg>
+      </a>
+      <a href="https://linkedin.com/in/adithadshetty" aria-label="LinkedIn" style="color: var(--muted); display: inline-flex;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 11v5M8 8v.01M12 16v-3.2c0-1 .7-1.8 2-1.8s2 .8 2 1.8V16M12 16v-5"></path></svg>
+      </a>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=adithadshetty3@gmail.com" target="_blank" rel="noopener" data-mail aria-label="Email" style="color: var(--muted); display: inline-flex;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>
+      </a>
+    </div>
+    </div>
+    <div class="portrait">
+      <span class="halo"></span><span class="ring r1"></span><span class="ring r2"></span>
+      <div class="disc"><img src="photo.jpg" alt="Aditha D Shetty"></div>
+      <div class="plate"><b>Technical Lead</b><span>GRID Technical Club, KSSEM</span></div>
+    </div>
+  </header>
+
+  <main style="position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 64px) 60px;">
+
+    <!-- about -->
+    <section id="about" style="padding: 100px 0; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 32px;">
+      <div class="reveal" style="grid-column: span 12;">
+        <div class="mono" style="color: var(--accent2); font-size: 13px; margin-bottom: 10px;">01 · about</div>
+        <h2 style="font-size: clamp(28px, 4vw, 42px); font-weight: 700; margin-bottom: 28px;">Building things that help people learn and save resources.</h2>
+      </div>
+      <div class="reveal" style="grid-column: span 12;">
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: clamp(24px,4vw,40px); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 32px;">
+          <p style="grid-column: span 12; color: var(--muted); font-size: 17px; line-height: 1.75;">
+            Third-year Computer Science Engineering student with hands-on experience building EdTech and sustainability products using React and Supabase, having contributed to and helped deploy end-to-end solutions across multiple domains. Seeking to apply strong programming and web development skills, UI/UX design sense, and problem-solving ability to complex, real-world technical challenges.
+          </p>
+          <p style="grid-column: span 12 / span 12; color: var(--muted); font-size: 17px; line-height: 1.75; margin: -12px 0 0;">My focus is EdTech and sustainability. Alongside coursework I serve as Technical Lead at the GRID Technical Club and enjoy public speaking at college and public events.</p>
+          <div style="grid-column: span 7; min-width: 260px;">
+            <div class="mono" style="color: var(--accent2); font-size: 12px; letter-spacing: 0.08em; margin-bottom: 6px;">EDUCATION</div>
+            <div style="font-weight: 600; font-size: 17px;">B.E. Computer Science &amp; Engineering</div>
+            <div style="color: var(--muted); font-size: 14px; margin-top: 4px;">K. S. School of Engineering and Management, Bengaluru</div>
+            <div style="display: flex; gap: 14px; margin-top: 8px;" class="mono">
+              <span style="color: var(--accent2); font-size: 13px;">CGPA 9.12/10</span>
+              <span style="color: var(--muted); font-size: 13px;">Expected 2028</span>
+            </div>
+          </div>
+          <div style="grid-column: span 5; min-width: 220px;">
+            <div class="mono" style="color: var(--accent2); font-size: 12px; letter-spacing: 0.08em; margin-bottom: 6px;">PRE-UNIVERSITY</div>
+            <div style="font-weight: 600; font-size: 17px;">PCMC, State Board</div>
+            <div style="color: var(--muted); font-size: 14px; margin-top: 4px;">Deeksha College, Bengaluru, Karnataka</div>
+            <div style="display: flex; gap: 14px; margin-top: 8px;" class="mono">
+              <span style="color: var(--accent2); font-size: 13px;">94.12%</span>
+              <span style="color: var(--muted); font-size: 13px;">2022 – 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="band reveal" style="grid-column: 1 / -1;">
+        <div><b>9.12</b><span>CGPA out of 10</span></div>
+        <div><b>4</b><span>podium finishes</span></div>
+        <div><b>2</b><span>first places</span></div>
+        <div><b>500</b><span>public speaking audience, up to</span></div>
+      </div>
+    </section>
+
+    <!-- skills -->
+    <section id="skills" style="padding: 40px 0 100px;">
+      <div class="reveal" style="margin-bottom: 36px;">
+        <div class="mono" style="color: var(--accent2); font-size: 13px; margin-bottom: 10px;">02 · skills</div>
+        <h2 style="font-size: clamp(28px, 4vw, 42px); font-weight: 700;">Toolbox</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 20px;">
+
+        <div class="reveal skill-card" style="grid-column: span 6; min-width: 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: border-color 0.3s, transform 0.3s;">
+          <h3 style="font-size: 17px; margin-bottom: 14px; color: var(--text);">Languages</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="mono tag">C</span><span class="mono tag">Java</span><span class="mono tag">Python</span><span class="mono tag">HTML/CSS</span>
+          </div>
+        </div>
+
+        <div class="reveal skill-card" style="grid-column: span 6; min-width: 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: border-color 0.3s, transform 0.3s;">
+          <h3 style="font-size: 17px; margin-bottom: 14px; color: var(--text);">Frameworks &amp; Backend</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="mono tag">React</span><span class="mono tag">Vite</span><span class="mono tag">Bootstrap</span><span class="mono tag">FastAPI</span><span class="mono tag">Flask</span><span class="mono tag">Supabase</span><span class="mono tag">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="reveal skill-card" style="grid-column: span 6; min-width: 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: border-color 0.3s, transform 0.3s;">
+          <h3 style="font-size: 17px; margin-bottom: 14px; color: var(--text);">Tools &amp; Deployment</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="mono tag">Git/GitHub</span><span class="mono tag">Vercel</span><span class="mono tag">Netlify</span><span class="mono tag">Claude Code</span>
+          </div>
+        </div>
+
+        <div class="reveal skill-card" style="grid-column: span 6; min-width: 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: border-color 0.3s, transform 0.3s;">
+          <h3 style="font-size: 17px; margin-bottom: 14px; color: var(--text);">Soft Skills</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="mono tag">Cross-functional Collaboration</span><span class="mono tag">Team Leadership</span><span class="mono tag">Public Speaking</span><span class="mono tag">Event Organisation</span><span class="mono tag">Communication</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- experience -->
+    <section id="experience" style="padding: 40px 0 100px;">
+      <div class="reveal" style="margin-bottom: 36px;">
+        <div class="mono" style="color: var(--accent2); font-size: 13px; margin-bottom: 10px;">03 · experience</div>
+        <h2 style="font-size: clamp(28px, 4vw, 42px); font-weight: 700;">Where I've worked</h2>
+      </div>
+      <div class="reveal" style="background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: clamp(24px,4vw,36px); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; gap: 24px; flex-wrap: wrap;">
+        <div style="width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--glow1)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 22px rgba(168,85,247,0.3);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h16v12H4zM4 7l8 6 8-6M9 7V5a3 3 0 0 1 6 0v2"></path></svg>
+        </div>
+        <div style="flex: 999 1 320px; min-width: 0;">
+          <div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+            <h3 style="font-size: 19px;">Web Development Intern</h3>
+            <span class="mono" style="color: var(--accent2); font-size: 13px;">Mar 2026 – Present</span>
+          </div>
+          <div style="color: var(--muted); font-size: 14px; margin: 4px 0 16px;">Trishnaah, Centre for Scientific and Engineering Research Solutions</div>
+          <ul style="margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; line-height: 1.8;">
+            <li>Building MathQuest, a gamified maths learning web app for Class 6–10 students, with React, Vite and Supabase.</li>
+            <li>Contributing to front-end development and UI/UX design for the platform, along with the Supabase backend (Postgres, Auth, Row Level Security, RPC), deployed on Vercel.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- projects -->
+    <section id="projects" style="padding: 40px 0 100px;">
+      <div class="reveal" style="margin-bottom: 36px;">
+        <div class="mono" style="color: var(--accent2); font-size: 13px; margin-bottom: 10px;">04 · projects</div>
+        <h2 style="font-size: clamp(28px, 4vw, 42px); font-weight: 700;">Selected work</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 24px;">
+
+        <a href="https://mathquest-rho.vercel.app" target="_blank" rel="noopener" class="reveal project-card" style="grid-column: span 12; min-width: 280px; display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: clamp(24px,4vw,40px); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <div class="mono" style="color: var(--glow2); font-size: 12px; letter-spacing: 0.1em; margin-bottom: 10px;">LIVE WEB APP</div>
+              <h3 style="font-size: 26px; margin-bottom: 10px; color: var(--text);">MathQuest</h3>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.6" style="flex-shrink: 0; margin-top: 6px;"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+          </div>
+          <p style="color: var(--muted); font-size: 15.5px; line-height: 1.75; max-width: 720px; margin: 0 0 18px;">
+            Gamified maths quiz app for Indian Class 6–10 students that lets slower learners progress at their own pace. Each chapter has 10 levels of 30 questions, moving from easy (1–3) to medium (4–7) to hard (8–10). Led UI/UX design and contributed to front-end development; co-built with Shraddha T R.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="mono tag">React</span><span class="mono tag">Vite</span><span class="mono tag">JavaScript</span><span class="mono tag">Supabase</span><span class="mono tag">Python</span><span class="mono tag">Vercel</span>
+          </div>
+        </a>
+
+        <a href="https://conserve-conquer-app.lovable.app" target="_blank" rel="noopener" class="reveal project-card" style="grid-column: span 12; min-width: 280px; display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: clamp(24px,4vw,40px); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <div class="mono" style="color: var(--glow2); font-size: 12px; letter-spacing: 0.1em; margin-bottom: 10px;">4 AWARDS · INCL. 2 FIRST PLACES</div>
+              <h3 style="font-size: 26px; margin-bottom: 10px; color: var(--text);">HYDROLOGIC</h3>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.6" style="flex-shrink: 0; margin-top: 6px;"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+          </div>
+          <p style="color: var(--muted); font-size: 15.5px; line-height: 1.75; max-width: 720px; margin: 0 0 18px;">
+            Most homes have one shared water meter, so leaks go unnoticed. HYDROLOGIC is a smart water-metering platform with whole-house tracking and early leak detection — built with a live usage dashboard, rewards loop, community comparison and ROI calculator. Contributed to ideation and Arduino-based hardware sensing; co-built with Shraddha T R.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="mono tag">Lovable</span><span class="mono tag">Arduino</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- achievements -->
+    <section id="achievements" style="padding: 40px 0 100px;">
+      <div class="reveal" style="margin-bottom: 36px;">
+        <div class="mono" style="color: var(--accent2); font-size: 13px; margin-bottom: 10px;">05 · achievements</div>
+        <h2 style="font-size: clamp(28px, 4vw, 42px); font-weight: 700;">Wins &amp; recognition</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 16px;">
+
+        <div class="reveal achv-card" style="grid-column: span 6; min-width: 240px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; gap: 14px; align-items: flex-start;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.6" style="flex-shrink: 0; margin-top: 2px;"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4ZM5 4H3v2a4 4 0 0 0 4 4M19 4h2v2a4 4 0 0 1-4 4"></path></svg>
+          <div>
+            <div style="font-weight: 600; font-size: 15px; color: var(--text);">1st Place — Make-a-thon</div>
+            <div style="color: var(--muted); font-size: 13.5px; margin-top: 3px;">Make for Bengaluru, InUnity × Titan Company at RVCE</div>
+          </div>
+        </div>
+
+        <div class="reveal achv-card" style="grid-column: span 6; min-width: 240px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; gap: 14px; align-items: flex-start;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.6" style="flex-shrink: 0; margin-top: 2px;"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4ZM5 4H3v2a4 4 0 0 0 4 4M19 4h2v2a4 4 0 0 1-4 4"></path></svg>
+          <div>
+            <div style="font-weight: 600; font-size: 15px; color: var(--text);">1st Place — Eco-Shark Tank</div>
+            <div style="color: var(--muted); font-size: 13.5px; margin-top: 3px;">ECOSPARK 2026, K. S. Institute of Technology</div>
+          </div>
+        </div>
+
+        <div class="reveal achv-card" style="grid-column: span 6; min-width: 240px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; gap: 14px; align-items: flex-start;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.6" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 13 7 21l5-2.5L17 21l-1.5-8"></path></svg>
+          <div>
+            <div style="font-weight: 600; font-size: 15px; color: var(--text);">2nd Runners-up — INNOVENTURE</div>
+            <div style="color: var(--muted); font-size: 13.5px; margin-top: 3px;">E-Cell, RV College of Engineering</div>
+          </div>
+        </div>
+
+        <div class="reveal achv-card" style="grid-column: span 6; min-width: 240px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; gap: 14px; align-items: flex-start;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.6" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 13 7 21l5-2.5L17 21l-1.5-8"></path></svg>
+          <div>
+            <div style="font-weight: 600; font-size: 15px; color: var(--text);">3rd Place — Greenovate'25</div>
+            <div style="color: var(--muted); font-size: 13.5px; margin-top: 3px;">Zero Waste Society of India at IISc Bengaluru</div>
+          </div>
+        </div>
+
+        <div class="reveal achv-card" style="grid-column: span 6; min-width: 240px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; gap: 14px; align-items: flex-start;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.6" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="8" r="5"></circle><path d="M8.5 13 7 21l5-2.5L17 21l-1.5-8"></path></svg>
+          <div>
+            <div style="font-weight: 600; font-size: 15px; color: var(--text);">4th Place — Top 5 of 63 teams</div>
+            <div style="color: var(--muted); font-size: 13.5px; margin-top: 3px;">PARIKALP 2026, IEEE KSSEM Student Branch</div>
+          </div>
+        </div>
+
+        <div class="reveal achv-card" style="grid-column: span 6; min-width: 240px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; gap: 14px; align-items: flex-start;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.6" style="flex-shrink: 0; margin-top: 2px;"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"></path></svg>
+          <div>
+            <div style="font-weight: 600; font-size: 15px; color: var(--text);">#1 on Leaderboard — INNOVATHON 2K26</div>
+            <div style="color: var(--muted); font-size: 13.5px; margin-top: 3px;">9-hour hackathon, KSIT</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- certifications + leadership -->
+    <section style="padding: 40px 0 100px; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 24px;">
+
+      <div class="reveal" style="grid-column: span 6; min-width: 280px;">
+        <div class="mono" style="color: var(--accent2); font-size: 13px; margin-bottom: 10px;">06 · certifications</div>
+        <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 20px;">Credentials</h2>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+            <div style="font-weight: 600; font-size: 14.5px; color: var(--text);">The Joy of Computing Using Python</div>
+            <div class="mono" style="color: var(--muted); font-size: 12.5px; margin-top: 4px;">NPTEL · 76% · Silver Medal</div>
+          </div>
+          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+            <div style="font-weight: 600; font-size: 14.5px; color: var(--text);">Computer Networks</div>
+            <div class="mono" style="color: var(--muted); font-size: 12.5px; margin-top: 4px;">NPTEL · 81% · Silver Medal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="grid-column: span 6; min-width: 280px;">
+        <div class="mono" style="color: var(--accent2); font-size: 13px; margin-bottom: 10px;">07 · leadership</div>
+        <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 20px;">Beyond code</h2>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+            <div style="font-weight: 600; font-size: 14.5px; color: var(--text);">Technical Lead</div>
+            <div class="mono" style="color: var(--muted); font-size: 12.5px; margin-top: 4px;">GRID Technical Club, KSSEM · Aug 2024 – Present</div>
+          </div>
+          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+            <div style="font-weight: 600; font-size: 14.5px; color: var(--text);">Rajya Puraskar Awardee</div>
+            <div class="mono" style="color: var(--muted); font-size: 12.5px; margin-top: 4px;">Scouts &amp; Guides · highest state-level award in Bharat Scouts &amp; Guides</div>
+          </div>
+          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+            <div style="font-weight: 600; font-size: 14.5px; color: var(--text);">Emcee / Co-Anchor</div>
+            <div class="mono" style="color: var(--muted); font-size: 12.5px; margin-top: 4px;">College &amp; public events, audiences up to 500</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- contact -->
+    <section id="contact" class="reveal" style="padding: 20px 0 100px;">
+      <div style="background: linear-gradient(145deg, rgba(124,58,237,0.14), rgba(19,23,34,0.6)); border: 1px solid var(--border-hover); border-radius: 26px; padding: clamp(32px,6vw,64px); text-align: center; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+        <div class="mono" style="color: var(--accent2); font-size: 13px; margin-bottom: 14px;">08 · contact</div>
+        <h2 style="font-size: clamp(28px, 5vw, 46px); font-weight: 700; margin-bottom: 16px;">Let's build something.</h2>
+        <p style="color: var(--muted); font-size: 16px; max-width: 480px; margin: 0 auto 32px;">Open to internships and collaborations — reach out any time.</p>
+        <div class="mailline"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=adithadshetty3@gmail.com" target="_blank" rel="noopener" data-mail class="mono" id="addr">adithadshetty3@gmail.com</a><button type="button" id="copy" aria-label="Copy email address" title="Copy email address"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a1 1 0 0 1 1-1h10"></path></svg></button><span id="copied" role="status"></span></div>
+        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+          <a href="https://linkedin.com/in/adithadshetty" target="_blank" rel="noopener" class="ghost mono">LinkedIn</a>
+          <a href="https://github.com/adithadshetty3-dotcom" target="_blank" rel="noopener" class="ghost mono">GitHub</a>
+        </div>
+        <div class="or"><span>or write a message</span></div>
+        <form id="form">
+          <label>Your name<input id="n" required autocomplete="name"></label>
+          <label>Your email<input id="e" type="email" required autocomplete="email"></label>
+          <label class="wide">Regarding<select id="t"><option>Internship</option><option>Collaboration</option><option>Hackathon team</option><option>Hosting an event</option><option>Something else</option></select></label>
+          <label class="wide">Message<textarea id="msg" rows="4" maxlength="2000" required></textarea></label>
+          <button type="submit" class="solid wide">Send message</button>
+          <p id="status" role="status" class="wide"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="position: relative; z-index: 2; border-top: 1px solid var(--border); padding: 28px clamp(20px,6vw,64px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div class="mono" style="color: var(--muted); font-size: 12.5px;">© <span id="year">2026</span> Aditha D Shetty · Bengaluru, India</div>
+    <div class="mono foot-links"><a href="#about">about</a><a href="#skills">skills</a><a href="#experience">experience</a><a href="#projects">projects</a><a href="#achievements">achievements</a><a href="#contact">contact</a><a href="#top">back to top ↑</a></div>
+    <div style="display: flex; gap: 18px;">
+      <a href="https://github.com/adithadshetty3-dotcom" aria-label="GitHub" style="color: var(--muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.46-1.19-1.11-1.51-1.11-1.51-.9-.63.07-.62.07-.62 1.01.07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92 0 1.39-.01 2.51-.01 2.85 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path></svg></a>
+      <a href="https://linkedin.com/in/adithadshetty" aria-label="LinkedIn" style="color: var(--muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 11v5M8 8v.01M12 16v-3.2c0-1 .7-1.8 2-1.8s2 .8 2 1.8V16M12 16v-5"></path></svg></a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$('#year').textContent=new Date().getFullYear();
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');io.unobserve(e.target)}}),{threshold:.08});
+  $$('.reveal').forEach(el=>io.observe(el));
+}
+const links=$$('nav.top a[href^="#"]');
+const spy=()=>{
+  let id='';
+  $$('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)id=s.id});
+  if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)id='contact';
+  links.forEach(a=>a.classList.toggle('on',a.hash==='#'+id));
+};
+addEventListener('scroll',spy,{passive:true});spy();
+
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
+const TO='adithadshetty3@gmail.com';
+// Paste a free Web3Forms access key here to have messages delivered straight to the inbox.
+const FORM_KEY='';
+const phone=matchMedia('(pointer: coarse)').matches;
+// phones open the mail app (usually Gmail); computers open Gmail in the browser
+if(phone)$$('[data-mail]').forEach(a=>{a.href='mailto:'+TO;a.removeAttribute('target')});
+$('#copy').onclick=async()=>{$('#copied').textContent=await copy(TO)?'Copied ✓':'Select to copy';setTimeout(()=>$('#copied').textContent='',1800)};
+const draft=(su,body)=>{
+  const a=document.createElement('a'),q='su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body);
+  if(phone)a.href='mailto:'+TO+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(body);
+  else{a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&'+q;a.target='_blank';a.rel='noopener'}
+  document.body.append(a);a.click();a.remove();
+  $('#status').textContent='A draft should open with your message filled in. Press send there.';
+};
+$('#form').onsubmit=async e=>{
+  e.preventDefault();
+  const name=$('#n').value,from=$('#e').value,su=$('#t').value+' — from '+name,msg=$('#msg').value;
+  const body=msg+'\n\n— '+name+' ('+from+')';
+  if(!FORM_KEY||window.claude)return draft(su,body);
+  $('#status').textContent='Sending…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:su,name,email:from,message:msg})});
+    if(!(await r.json()).success)throw 0;
+    e.target.reset();$('#status').textContent='Message sent. Thank you!';
+  }catch(err){draft(su,body)}
+};
+if(window.claude&&claude.use){
+  claude.use('downloads').then(d=>{if(!d)return;$$('[data-resume]').forEach(a=>a.addEventListener('click',async ev=>{
+    ev.preventDefault();
+    try{const r=await fetch('Aditha_D_Shetty_Resume.pdf');await d.save({filename:'Aditha_D_Shetty_Resume.pdf',data:await r.blob()})}catch(err){}
+  }))}).catch(()=>{});
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+
+const glow=$('#cursor-glow');let tx=innerWidth/2,ty=innerHeight/2,cx=tx,cy=ty;
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;glow.style.opacity=1});
+const cv=$('#particle-canvas'),ctx=cv.getContext('2d');let w,h;
+const size=()=>{w=cv.width=innerWidth;h=cv.height=innerHeight};size();addEventListener('resize',size);
+const pts=Array.from({length:innerWidth<700?32:70},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.6}));
+(function draw(){
+  cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;glow.style.transform=`translate(${cx}px,${cy}px)`;
+  ctx.clearRect(0,0,w,h);
+  pts.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(203,166,255,.75)';ctx.fill();
+    for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<140){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(168,85,247,${.18*(1-d/140)})`;ctx.stroke()}}
+  });
+  requestAnimationFrame(draw);
+})();
+})();
+</script>
+</body>
+</html>
